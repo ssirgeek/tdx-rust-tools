@@ -340,6 +340,10 @@ fn fetch_for_host(
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.iter().any(|a| a == "--help" || a == "-h") {
+        println!("{}", "Usage: tdx-rust-tools SH600000 SZ000001 ...\n\nPrint 12 realtime columns per code as JSON: price, change %, amount,\nturnover, circulating/total market value, PE, PB, and main/super-large\nmoney flow. Money amounts are in yuan; ratios are percentage points.");
+        return Ok(());
+    }
     if args.is_empty() {
         println!("{{}}");
         return Ok(());
