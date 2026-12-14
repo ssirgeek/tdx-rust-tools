@@ -28,6 +28,7 @@ inside a 09:15-09:31 auction window.
 
 ```bash
 cargo build --release
+./target/release/bars --help   # every binary answers --help / -h
 
 # 12 realtime columns for two stocks
 ./target/release/tdx-rust-tools SH600000 SZ000001
@@ -74,6 +75,16 @@ percentage points.
   shares, EPS, net assets per share) merged with the live quote.
 - **Graceful degradation.** Codes without a finance record fall back to
   quote-only rows instead of failing the whole batch.
+
+## Development
+
+```bash
+cargo test            # unit tests, no network needed
+cargo build --release
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the output-shape rules
+callers depend on, and [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 ## Requirements
 
