@@ -54,6 +54,10 @@ fn kind_str(k: TradeEventKind) -> &'static str {
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if common::wants_help(&args) {
+        println!("{}", "Usage: ticks [YYYY-MM-DD] CODE [CODE...]\n\nPrint tick records as JSONL. No date means today. Records are\n3-second aggregates, not individual trades.");
+        return Ok(());
+    }
     let (date_s, code_args): (Option<String>, Vec<String>) = match args.first() {
         Some(first) if parse_date(first).is_some() => (Some(first.clone()), args[1..].to_vec()),
         _ => (None, args),

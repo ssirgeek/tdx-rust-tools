@@ -8,8 +8,7 @@
 //! NOTE: this binary uses page() (one page = latest `count` bars), NOT
 //! collect(): the SDK's collect walks full history and fails when its
 //! page budget runs out, so it cannot be capped to recent bars.
-//! --max-pages is accepted but ignored for page(); pass --full to walk
-//! full history via collect() instead.
+//! --max-pages bounds the page budget passed to the SDK.
 //! Exit 0 always on the output path; "{}" when every host fails.
 //! Exit 0 always on the output path; "{}" when every host fails.
 #[path = "../common.rs"]
@@ -87,6 +86,10 @@ fn collect_outcome(
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if common::wants_help(&args) {
+        println!("{}", "Usage: bars SH600000 SZ000001 ... [--count N] [--max-pages N]\n\nPrint JSON {CODE: {bars: [{date, open, high, low, close, volume}]}}.\nVolume is in lots; prices are unadjusted. Default count is 800.");
+        return Ok(());
+    }
     let mut count: usize = 800;
     let mut max_pages: usize = 2;
     let mut i = 0;

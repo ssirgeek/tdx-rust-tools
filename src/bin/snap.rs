@@ -107,6 +107,10 @@ fn fetch_for_host(
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.iter().any(|a| a == "--help" || a == "-h") {
+        println!("{}", "Usage: snap SH600000 SZ000001 ...\n\nPrint JSON {CODE: [price, changePct]} from the realtime snapshot.");
+        return Ok(());
+    }
     if args.is_empty() {
         println!("{{}}");
         return Ok(());

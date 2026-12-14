@@ -188,6 +188,10 @@ fn fetch(
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if common::wants_help(&args) {
+        println!("{}", "Usage: minutes YYYY-MM-DD SH600000 SZ000001 ...\nminutes --batch in.jsonl out.jsonl\n\nPrint intraday minute points as JSON; volume is in lots.");
+        return Ok(());
+    }
     if args.len() >= 3 && args[0] == "--batch" {
         return run_batch(&args[1], &args[2]);
     }

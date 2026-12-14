@@ -43,6 +43,10 @@ fn snap_json(s: &eltdx::Snapshot) -> Value {
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.iter().any(|a| a == "--help" || a == "-h") {
+        println!("{}", "Usage: push SH600000 SZ000001 ...\n\nSubscribe to realtime updates and emit one JSON object per line\n(snapshot / gap) until killed.");
+        return Ok(());
+    }
     if args.is_empty() {
         return Ok(());
     }

@@ -69,6 +69,10 @@ fn fetch(
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if common::wants_help(&args) {
+        println!("{}", "Usage: profiles SH600000 SZ000001 ...\n\nPrint JSON {CODE: {name, total_shares, circ_shares}}; shares are\nin shares, not lots.");
+        return Ok(());
+    }
     let mut codes: Vec<String> = args.iter().map(|c| c.to_uppercase()).collect();
     codes.sort();
     codes.dedup();

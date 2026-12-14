@@ -140,6 +140,10 @@ fn fetch_for_host(
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.iter().any(|a| a == "--help" || a == "-h") {
+        println!("{}", "Usage: fullsnap SH600000 SZ000001 ...\n\nPrint full quote snapshots as JSON {CODE: {field: value}}: last,\npre_close, open, high, low, volume_lots, amount, change_pct,\nopen_amount (yuan), open_volume_lots.");
+        return Ok(());
+    }
     if args.is_empty() {
         println!("{{}}");
         return Ok(());
