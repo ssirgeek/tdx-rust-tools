@@ -1,0 +1,17 @@
+[package]
+name = "tdx-rust-tools"
+version = "0.1.0"
+edition = "2021"
+description = "Fast Rust command-line tools for A-share realtime snapshots, bars, ticks and money-flow data via the eltdx SDK"
+license = "MIT"
+repository = "https://github.com/ssirgeek/tdx-rust-tools"
+keywords = ["a-share", "market-data", "tongdaxin", "rust", "cli"]
+categories = ["command-line-utilities", "finance"]
+
+[dependencies]
+eltdx = { git = "https://github.com/electkismet/eltdx.git", rev = "6a6cd8bb57d03a03d554a9aee885baf91ef5e50e" }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
